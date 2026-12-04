@@ -1,0 +1,21 @@
+# Obrot gimbala kamery TOP (Skydroid C10/C12/C13...) o zadane przyrosty WZGLEDEM obecnej pozycji.
+# [deg]. Yaw: w prawo +, pitch: w gore +. Cel przycinany do +-90 deg.
+# Roll: wiekszosc modeli go nie obsluguje (TOP V1.0.7), skonczy sie wtedy TIMEOUT.
+float32 d_yaw
+float32 d_pitch
+float32 d_roll
+---
+uint8 OK=0               # dojechal, potwierdzone telemetria katow
+uint8 SENT_UNVERIFIED=1  # kamera przyjela komende, ale brak telemetrii katow
+uint8 TIMEOUT=2          # komenda wyslana, gimbal nie dojechal w czasie
+uint8 NO_RESPONSE=3      # kamera nie odpowiada (brak echa i ruchu)
+uint8 REJECTED=4         # kamera odeslala blad (ERE)
+uint8 NOT_AVAILABLE=5    # brak gimbal_ip / blad UDP / roll bez telemetrii
+uint8 INVALID_INPUT=6    # NaN / inf w zadaniu
+uint8 status
+bool success             # status OK albo SENT_UNVERIFIED
+bool clamped             # cel przyciety do +-90 deg
+string message
+float32 yaw              # katy po wykonaniu [deg], NaN gdy brak telemetrii
+float32 pitch
+float32 roll

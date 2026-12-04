@@ -28,6 +28,8 @@ from px4_msgs.msg import (
     ActuatorServos,
 )
 
+from drone_hardware.top_gimbal import TopGimbalService
+
 
 def wrap_pi(a: float) -> float:
     return (a + math.pi) % (2.0 * math.pi) - math.pi
@@ -122,6 +124,9 @@ class DroneHandlerPX4(Node):
                                      cancel_callback=self.cancel_callback, callback_group=cbg)
         self.yaw = ActionServer(self, SetYawAction, NAMESPACE + 'Set_yaw', self.yaw_callback,
                                 cancel_callback=self.cancel_callback, callback_group=cbg)
+
+        # gimbal kamery TOP po UDP (parametry gimbal_*, serwis knr_hardware/gimbal_rotate)
+        self.top_gimbal = TopGimbalService(self, NAMESPACE + 'gimbal_rotate', callback_group=cbg)
 
         # subskrypcje PX4
         self.status_sub = self.create_subscription(
@@ -655,6 +660,10 @@ class DroneHandlerPX4(Node):
     def cancel_callback(self, goal_handle):
         self.get_logger().info('Received cancel request')
         return CancelResponse.ACCEPT
+
+    def destroy_node(self):
+        self.top_gimbal.close()
+        super().destroy_node()
 
 
 def main():

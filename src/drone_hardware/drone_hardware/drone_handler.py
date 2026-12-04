@@ -13,6 +13,7 @@ import math
 from rclpy.node import Node
 from rclpy.action import ActionServer,  CancelResponse,  GoalResponse
 from rclpy.executors import MultiThreadedExecutor
+from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 
 
 from drone_interfaces.msg import Telemetry, VelocityVectors
@@ -21,6 +22,9 @@ from drone_interfaces.action import GotoRelative, GotoGlobal, Arm, Takeoff, SetY
 from std_msgs.msg import Float32
 
 import haversine as hv
+
+from drone_hardware.top_gimbal import TopGimbalService
+
 class DroneHandler(Node):
 
 
@@ -62,6 +66,11 @@ class DroneHandler(Node):
 
         #DECLARE GIMBAL (pitch w stopniach przez MAVLink gimbal manager -> Mount2/MAIN7)
         self.gimbal_pitch_sub = self.create_subscription(Float32, NAMESPACE+'gimbal_pitch', self.gimbal_pitch_callback, 10)
+
+        #DECLARE TOP GIMBAL (kamera TOP po UDP, parametry gimbal_*). Wlasna grupa callbackow:
+        # serwis czeka na dojazd gimbala i nie moze blokowac telemetrii (domyslna grupa noda).
+        self.top_gimbal = TopGimbalService(self, NAMESPACE+'gimbal_rotate',
+                                           callback_group=MutuallyExclusiveCallbackGroup())
 
         # ONLY FOR TEST IF YOU SEE HERE SOMETHING UNCOMMENTED TELL THIS TO HIS CREATOR
         #self._counter = 0
@@ -482,6 +491,10 @@ class DroneHandler(Node):
         """Accept or reject a client request to cancel an action."""
         self.get_logger().info('Received cancel request')
         return CancelResponse.ACCEPT
+
+    def destroy_node(self):
+        self.top_gimbal.close()
+        super().destroy_node()
     
     def set_speed_callback(self, request, response):
         self.get_logger().info(f'-- Set speed service called --')
