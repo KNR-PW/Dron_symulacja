@@ -1,0 +1,41 @@
+%YAML:1.0
+# OAK-D Pro IMU (sim). Noise densities from SDF per-sample stddev:
+#   sigma_c = sigma_d / sqrt(rate), rate = 250 Hz
+#   gyro : 0.00386 / sqrt(250) = 2.4413e-4 rad/s/sqrt(Hz)
+#   accel: 0.0233  / sqrt(250) = 1.4736e-3 m/s^2/sqrt(Hz)
+# SDF has no bias terms -> random walks are small placeholders (must be > 0).
+
+imu0:
+  T_i_b:
+    - [1.0, 0.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0, 0.0]
+    - [0.0, 0.0, 1.0, 0.0]
+    - [0.0, 0.0, 0.0, 1.0]
+  accelerometer_noise_density: 1.4736e-03   # [m/s^2/sqrt(Hz)]
+  accelerometer_random_walk: 1.0e-04        # [m/s^3/sqrt(Hz)]
+  gyroscope_noise_density: 2.4413e-04       # [rad/s/sqrt(Hz)]
+  gyroscope_random_walk: 1.0e-05            # [rad/s^2/sqrt(Hz)]
+  rostopic: /imu
+  time_offset: 0.0
+  update_rate: 250.0
+  model: "kalibr"
+  Tw:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  R_IMUtoGYRO:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  Ta:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  R_IMUtoACC:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  Tg:
+    - [0.0, 0.0, 0.0]
+    - [0.0, 0.0, 0.0]
+    - [0.0, 0.0, 0.0]

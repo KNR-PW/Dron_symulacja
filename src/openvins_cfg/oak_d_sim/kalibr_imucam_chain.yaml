@@ -1,0 +1,35 @@
+%YAML:1.0
+# OAK-D Pro (sim, gz-sim) - stereo OV9282 640x400 @30Hz
+# IMU frame = oak_d_link (FLU: x fwd, y left, z up)
+# Camera optical frame: z fwd, x right, y down
+# T_imu_cam: camera -> IMU (R_CtoI, p_CinI)
+
+cam0:
+  T_imu_cam:
+    - [ 0.0,  0.0,  1.0,  0.012 ]
+    - [-1.0,  0.0,  0.0,  0.0375]
+    - [ 0.0, -1.0,  0.0,  0.0   ]
+    - [ 0.0,  0.0,  0.0,  1.0   ]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [381.35, 381.35, 320.0, 200.0]   # fx fy cx cy
+  resolution: [640, 400]
+  rostopic: /camera/left/image
+  timeshift_cam_imu: 0.0
+
+cam1:
+  T_imu_cam:
+    - [ 0.0,  0.0,  1.0,  0.012 ]
+    - [-1.0,  0.0,  0.0, -0.0375]
+    - [ 0.0, -1.0,  0.0,  0.0   ]
+    - [ 0.0,  0.0,  0.0,  1.0   ]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [381.35, 381.35, 320.0, 200.0]
+  resolution: [640, 400]
+  rostopic: /camera/right/image
+  timeshift_cam_imu: 0.0
