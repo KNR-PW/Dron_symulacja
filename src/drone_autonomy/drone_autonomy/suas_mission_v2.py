@@ -2,7 +2,7 @@
 """
 suas_mission_v2 — misja SUAS: adres albo skan. Wersja uproszczona.
 
-Pelny opis i uzasadnienie liczb: docs/misja.md.
+Pelny opis i uzasadnienie liczb: docs/suas/misja.md.
 
 ZASADA
     Dla kazdej klasy osobno: "czy mam adres w targets.json?"

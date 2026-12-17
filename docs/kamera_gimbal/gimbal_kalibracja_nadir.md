@@ -77,6 +77,6 @@ na przemian, średnia dalej zbiega do tej samej wartości.
   albo `cam_yaw_offset_deg` geolokatora.
 - Wpisywane są **oba** punkty kalibracyjne przesunięte o tyle samo — pomiar
   jednopunktowy mierzy offset montażu, nie skalę serwa.
-- `docs/gimbal setup.md` każe `SERVO7_FUNCTION = 7` i `MNT1_TYPE = 1` — to **nie
+- `docs/kamera_gimbal/gimbal_setup.md` każe `SERVO7_FUNCTION = 7` i `MNT1_TYPE = 1` — to **nie
   zgadza się z kodem**, który leci surowym PWM. `SITL_param/gazebo_iris.parm` ma
   poprawnie `0` i `0`.

@@ -9,7 +9,7 @@ przełącza AUTO→GUIDED, ROS przejmuje lot i wykonuje dwa zrzuty z **50 m** (n
 nie wolno), po czym RTL.
 
 Dziś to niemożliwe: detektor publikuje **jeden** box na klatkę
-([yolo_detector_base.py:100](src/drone_detector/drone_detector/yolo_detector_base.py#L100))
+([yolo_detector_base.py:100](../../src/drone_detector/drone_detector/yolo_detector_base.py#L100))
 i `TentDetection` nie ma pola klasy, więc namiot zawsze wygrywa z człowiekiem.
 Geolokator zna jedną klasę i rzutuje piksel zakładając kamerę w idealnym nadirze.
 `suas_simple_mission` (działa w realu) startuje z zawisu i nie umie ani przejąć
@@ -164,7 +164,7 @@ pikselami na człowieku. **Jedna liczba w configu, nie blokuje żadnego etapu.**
 ## Znaleziska z kodu
 
 **1. Gimbal nie jest stabilizowany.** `SITL_param/gazebo_iris.parm`: `MNT1_TYPE=0`,
-`SERVO7_FUNCTION=0`; [drone_handler.py:593](src/drone_hardware/drone_hardware/drone_handler.py#L593)
+`SERVO7_FUNCTION=0`; [drone_handler.py:593](../../src/drone_hardware/drone_hardware/drone_handler.py#L593)
 steruje surowym `DO_SET_SERVO`. Kamera pochyla się z ramą. Na 80 m przy stałym
 pitchu 10° (lot 8 m/s) to **14 m błędu** rzutowania. Bramka `max_tilt=10°`
 w geolokatorze odrzuca dziś prawie każdą klatkę z przelotu — to jedyny powód,
@@ -353,12 +353,12 @@ Rozbudowa `suas_flight_controller.py` (klasa bazowa — `suas_simple_mission`
 skorzysta za darmo).
 
 - **`detection_topic`** jako parametr (dziś zaszyte `/tent_detections`
-  w [suas_flight_controller.py:178](src/drone_autonomy/drone_autonomy/suas_flight_controller.py#L178)).
+  w [suas_flight_controller.py:178](../../src/drone_autonomy/drone_autonomy/suas_flight_controller.py#L178)).
 - **Uchyb w metrach:** `err_m = e * (img/2) * alt / focal_px`; `hover_deadzone_m`
   (0,5 m), `center_tol_m` (1,0 m). To jest naprawa „za długo się centruje".
 - **`vfov_deg` 64,4 → 31,8, `focal_px` 813 → 1810** w `suas_flight_controller`,
   `suas_gimbal_controller` i launchach. Obowiązkowe przy zmianie kadru — inaczej
-  korekta gimbala jest 2× za duża i wpada w oscylacje (`docs/oak_kadr_detekcji.md`).
+  korekta gimbala jest 2× za duża i wpada w oscylacje (`docs/kamera_gimbal/oak_kadr_detekcji.md`).
 - **Zejście na 50 m natychmiast po GUIDED**, przed przelotem — przez istniejącą
   pętlę altitude-hold (`self.target_alt`).
 - **Lot nosem do celu, nie bokiem:** przed `send_goto_global` liczymy namiar
@@ -424,7 +424,7 @@ z `suas_simple_mission` przenoszony 1:1).
 **7a. Natywny crop z OAK** — jedyna część nietestowalna w symulacji (tam zastępuje
 ją `horizontal_fov`). W `drone_camera/oak_publisher.py`: ISP wg ustalonego szczebla
 + `setVideoSize(1024, 1024)`. `depthai_ros_driver` nie wystarczy — nie ma tam
-pewnego sposobu na natywny crop (`docs/oak_kadr_detekcji.md`). Mierzysz
+pewnego sposobu na natywny crop (`docs/kamera_gimbal/oak_kadr_detekcji.md`). Mierzysz
 `ros2 topic hz` i robisz test z okręgiem (crop czy rozciągnięcie). Stamtąd też
 twarde ostrzeżenie: **wymuś manualną ekspozycję**, inaczej rozmycie ruchem zje
 cały zysk rozdzielczości.
@@ -472,7 +472,7 @@ musi być zapisywany atomowo — `_atomic_write` już to robi, nie zepsuć tego.
 - **Spirala na velocity control, grid na `goto_global`** — spirala jest lokalna
   i ciągła, grid to długie odcinki.
 - **`RTL_ALT` do sprawdzenia w MP** — RTL najpierw wznosi się na tę wysokość.
-- **`docs/SUAS.md` aktualizowany w każdym etapie**, nie na końcu. To ściągawka
+- **`docs/suas/SUAS.md` aktualizowany w każdym etapie**, nie na końcu. To ściągawka
   w polu; nieaktualna jest gorsza niż żadna.
 - **Commit na etap**, żeby regresję w polu dało się wybisektować.
 - Zrzut zmienia masę i wytrąci regulator wysokości na chwilę — alt-hold to

@@ -120,7 +120,7 @@ To przypadek wzorcowy i jednoczesnie **najszybszy mozliwy**.
 ## Scenariusz 2 — brak jakiegokolwiek polaczenia, pelny automat
 
 Zerwane SSH/Tailscale. Wszystko chodzi pod tmux, wiec procesy zyja (bez tmux —
-patrz `docs/misja_real.md`, dron zawisa i trzeba RTL z MP).
+patrz `docs/suas/misja_real.md`, dron zawisa i trzeba RTL z MP).
 
 Co to zmienia:
 
@@ -434,4 +434,4 @@ ryzyka i od nich warto zaczac.
 | spirala wylaczona | oszczedza 45 s na celu | tracimy szukanie przy blednym waypoincie |
 | `WPNAV_SPEED` ustalone i zapisane | czasy staja sie przewidywalne | — |
 | realne `search_w`/`search_h` | grid nie lata poza teren | trzeba obejrzec pole |
-| kanaly i PWM serw zrzutu | bez tego zrzut jest tylko logiem | patrz `docs/misja_real.md` |
+| kanaly i PWM serw zrzutu | bez tego zrzut jest tylko logiem | patrz `docs/suas/misja_real.md` |

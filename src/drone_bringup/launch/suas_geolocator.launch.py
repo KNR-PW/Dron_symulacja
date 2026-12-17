@@ -12,7 +12,7 @@ Uzycie:
 
 UWAGA: przy lock_nadir:=true (domyslnie) NIE uruchamiaj rownolegle
 suas_gimbal_controller — biliby sie o kat gimbala.
-Szczegoly: docs/suas_geolocator.md
+Szczegoly: docs/suas/suas_geolocator.md
 """
 
 import os

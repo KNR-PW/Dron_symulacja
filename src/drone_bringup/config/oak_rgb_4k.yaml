@@ -2,7 +2,7 @@
 #
 # NIE do latania z detekcja. Sluzy do zrobienia zdjec/nagran w maksymalnej
 # jakosci, zeby POTEM offline sprawdzic, ktory kadr jest potrzebny do wykrycia
-# czlowieka z 50 m (patrz docs/oak_kadr_detekcji.md).
+# czlowieka z 50 m (patrz docs/kamera_gimbal/oak_kadr_detekcji.md).
 #
 # Uzycie:
 #   ros2 launch drone_bringup suas_detect_jetson.launch.py oak_config:=oak_rgb_4k.yaml

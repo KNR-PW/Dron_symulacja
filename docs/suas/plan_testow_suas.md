@@ -20,7 +20,7 @@ ls /dev/ttyACM*                                                # port Cube'a
 ls -lh src/drone_detector/models/MODEL4.engine                 # model TensorRT istnieje?
 ```
 
-Bez smigiel. Cube po reboocie (po zapisie parametrow gimbala — patrz `docs/gimbal setup.md`).
+Bez smigiel. Cube po reboocie (po zapisie parametrow gimbala — patrz `docs/kamera_gimbal/gimbal_setup.md`).
 
 ---
 
@@ -80,7 +80,7 @@ ros2 launch drone_bringup suas_gimbal_controller.launch.py img_h:=1024 vfov_deg:
 #        pitch_min:=-90.0  pitch_max:=-45.0  pitch_search:=-45.0
 ```
 
-Zakres pitcha (domyslny, konwencja realu wg `docs/gimbal setup.md`):
+Zakres pitcha (domyslny, konwencja realu wg `docs/kamera_gimbal/gimbal_setup.md`):
 `0` = poziomo, `-45` = pod katem w dol/przod (SEARCH), `-90` = prosto w dol.
 Gimbal pracuje w `-90..-45`, czyli nigdy nie patrzy nad horyzont.
 W Gazebo obowiazuja **te same** katy: model `iris_with_gimbal` czyta SERVO7
@@ -118,7 +118,7 @@ nie powinien sie zmienic wzgledem klatki 4:3 — ten pomiar to potwierdza.
 
 > **Wykrywanie ludzi z 50 m:** ten plan opisuje scenariusz namiotowy z malej
 > wysokosci. Dobor kadru i rozdzielczosci pod ludzi z 50 m, wraz z liczbami
-> i procedura weryfikacji, jest w `docs/oak_kadr_detekcji.md`.
+> i procedura weryfikacji, jest w `docs/kamera_gimbal/oak_kadr_detekcji.md`.
 
 Logi: `[SLEDZE]` dosuwa, `[CENTR]` wycentrowany, `[SZUKAM]` brak namiotu.
 

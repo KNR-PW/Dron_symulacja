@@ -358,7 +358,7 @@ skorzysta za darmo).
   (0,5 m), `center_tol_m` (1,0 m). To jest naprawa „za długo się centruje".
 - **`vfov_deg` 64,4 → 31,8, `focal_px` 813 → 1810** w `suas_flight_controller`,
   `suas_gimbal_controller` i launchach. Obowiązkowe przy zmianie kadru — inaczej
-  korekta gimbala jest 2× za duża i wpada w oscylacje (`docs/oak_kadr_detekcji.md`).
+  korekta gimbala jest 2× za duża i wpada w oscylacje (`docs/kamera_gimbal/oak_kadr_detekcji.md`).
 - **Zejście na 50 m natychmiast po GUIDED**, przed przelotem — przez istniejącą
   pętlę altitude-hold (`self.target_alt`).
 - **Lot nosem do celu, nie bokiem:** przed `send_goto_global` liczymy namiar
@@ -423,7 +423,7 @@ z `suas_simple_mission` przenoszony 1:1).
 **7a. Natywny crop z OAK** — jedyna część nietestowalna w symulacji (tam zastępuje
 ją `horizontal_fov`). W `drone_camera/oak_publisher.py`: ISP wg ustalonego szczebla
 + `setVideoSize(1024, 1024)`. `depthai_ros_driver` nie wystarczy — nie ma tam
-pewnego sposobu na natywny crop (`docs/oak_kadr_detekcji.md`). Mierzysz
+pewnego sposobu na natywny crop (`docs/kamera_gimbal/oak_kadr_detekcji.md`). Mierzysz
 `ros2 topic hz` i robisz test z okręgiem (crop czy rozciągnięcie). Stamtąd też
 twarde ostrzeżenie: **wymuś manualną ekspozycję**, inaczej rozmycie ruchem zje
 cały zysk rozdzielczości.
@@ -471,7 +471,7 @@ musi być zapisywany atomowo — `_atomic_write` już to robi, nie zepsuć tego.
 - **Spirala na velocity control, grid na `goto_global`** — spirala jest lokalna
   i ciągła, grid to długie odcinki.
 - **`RTL_ALT` do sprawdzenia w MP** — RTL najpierw wznosi się na tę wysokość.
-- **`docs/SUAS.md` aktualizowany w każdym etapie**, nie na końcu. To ściągawka
+- **`docs/suas/SUAS.md` aktualizowany w każdym etapie**, nie na końcu. To ściągawka
   w polu; nieaktualna jest gorsza niż żadna.
 - **Commit na etap**, żeby regresję w polu dało się wybisektować.
 - Zrzut zmienia masę i wytrąci regulator wysokości na chwilę — alt-hold to

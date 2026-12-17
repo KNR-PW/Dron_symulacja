@@ -41,7 +41,7 @@ W tym kroku będziemy uruchamiać aplikacje microxrcdds która tłumaczy wewnęt
 ```
 
 ## krok 5
-teraz musisz odpalić qgoundcontrol by dron mógł być zarmowany co było wytłumaczone w **gcs_config.md**
+teraz musisz odpalić qgoundcontrol by dron mógł być zarmowany co było wytłumaczone w [gcs_config.md](../narzedzia/gcs_config.md)
 
 ## krok 6
 Możemy teraz odpalic nasze nody rosowe

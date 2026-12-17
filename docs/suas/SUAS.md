@@ -164,14 +164,14 @@ http://100.84.102.43:8080/
 
 Kamera musi juz chodzic (krok 5). Szczegoly w osobnych plikach:
 
-**Zdjecia** — [oak_zdjecia.md](oak_zdjecia.md)
+**Zdjecia** — [oak_zdjecia.md](../kamera_gimbal/oak_zdjecia.md)
 
 ```bash
 ros2 launch drone_bringup oak_photos.launch.py
 ```
 Zapis do `~/oak_photos/1`, `2`, `3`... Nowy podkatalog przy kazdym starcie.
 
-**Wideo** — [oak_wideo.md](oak_wideo.md)
+**Wideo** — [oak_wideo.md](../kamera_gimbal/oak_wideo.md)
 
 ```bash
 ros2 launch drone_bringup oak_video.launch.py

@@ -109,4 +109,4 @@ ros2 launch drone_bringup suas_flight_controller.launch.py 2>&1 | tee /root/ros_
 ## Gimbal na prawdziwym dronie
 
 Ta sama ścieżka ROS→MAVLink→serwo. Podłączenie i parametry ArduPilota (Orange
-Cube, MAIN 7): `docs/gimbal_setup_mamba.md`.
+Cube, MAIN 7): `docs/kamera_gimbal/gimbal_setup_mamba.md`.

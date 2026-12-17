@@ -295,7 +295,7 @@ class SuasGridMission(SuasFlightController):
         drone_handler ma dalej wlaczony velocity control i nikt nie wysyla mu
         wektorow. Z obsluga — wraca do domu.
 
-        To NIE zwalnia z uruchamiania misji pod tmux (patrz docs/misja_real.md):
+        To NIE zwalnia z uruchamiania misji pod tmux (patrz docs/suas/misja_real.md):
         tmux sprawia, ze SIGHUP w ogole nie dolatuje.
         """
         def handler(signum, frame):

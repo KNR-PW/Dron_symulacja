@@ -75,7 +75,7 @@ z pulapu ortofoto, bo tam ma 5 px i bylyby to same falszywki. Klikniecia
 operatora nie maja tego limitu.
 
 Jesli chcesz, zeby automat lapal tez czlowieka, trzeba zejsc na natywny crop
-z matrycy (patrz `docs/oak_kadr_detekcji.md`) — **[NIESPRAWDZONE NA REALU]**,
+z matrycy (patrz `docs/kamera_gimbal/oak_kadr_detekcji.md`) — **[NIESPRAWDZONE NA REALU]**,
 nie na jutro.
 
 ---

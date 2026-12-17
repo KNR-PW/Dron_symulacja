@@ -4,7 +4,7 @@ Minimalny tester gimbala — sledzi namiot pitchem gimbala (bez ruchu drona).
 Steruje przez ROS topic knr_hardware/gimbal_pitch -> drone_handler -> MAVLink
 (DO_MOUNT_CONTROL) -> ArduPilot -> serwo montazu. TA SAMA sciezka co na realu.
 
-Konwencja katow (real, MNT1_PITCH_MIN/MAX = -90/45 wg docs/gimbal setup.md):
+Konwencja katow (real, MNT1_PITCH_MIN/MAX = -90/45 wg docs/kamera_gimbal/gimbal_setup.md):
       0 deg = poziomo (w przod)
     -45 deg = pod katem w dol/przod  (pozycja SEARCH)
     -90 deg = prosto w dol

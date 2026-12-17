@@ -249,8 +249,8 @@ docker rm knr_drone               # usunięcie (potem znowu krok 2.6)
 
 ---
 
-Opis wszystkich pakietów: [docs/co_do_czego.md](docs/co_do_czego.md). 
+Opis wszystkich pakietów: [docs/start/co_do_czego.md](docs/start/co_do_czego.md). 
 
-Praca z gitem: [docs/git_komendy.md](docs/git_komendy.md).
+Praca z gitem: [docs/start/git_komendy.md](docs/start/git_komendy.md).
 
 ---
