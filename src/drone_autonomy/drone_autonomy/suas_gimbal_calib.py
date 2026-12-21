@@ -51,7 +51,7 @@ Terminal 2 — ten wezel:
     python3 ~/Dron_symulacja/src/drone_autonomy/drone_autonomy/suas_gimbal_calib.py
 
   (albo `ros2 run drone_autonomy suas_gimbal_calib`, jesli dopiszesz wpis
-   w setup.py — patrz docs/gimbal_kalibracja_nadir.md)
+   w setup.py — patrz docs/kamera_gimbal/gimbal_kalibracja_nadir.md)
 
 Terminal 3 — zmiana PWM w locie, gdy chcesz dojechac recznie:
     ros2 param set /suas_gimbal_calib pwm 1075

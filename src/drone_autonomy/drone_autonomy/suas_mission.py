@@ -2,7 +2,7 @@
 """
 suas_mission — misja SUAS: adres albo skan.
 
-Pelny opis dzialania i uzasadnienie kazdej liczby: docs/misja.md.
+Pelny opis dzialania i uzasadnienie kazdej liczby: docs/suas/misja.md.
 Ten wezel zastepuje suas_full_mission i suas_grid_mission.
 
 JEDNA ZASADA
@@ -710,7 +710,7 @@ class SuasMission(SuasFlightController):
 
         Bierzemy TYLKO 'best' kazdej klasy. Nie ma puli kandydatow ani
         rankingu: adres uznajemy za wiarygodny i naszym zadaniem jest go
-        dowiezc, a nie prowadzic sledztwo od nowa (docs/misja.md sekcja 1).
+        dowiezc, a nie prowadzic sledztwo od nowa (docs/suas/misja.md sekcja 1).
 
         Filtr min_obs zostaje, bo geolokator wypisuje takze klastry z 3-4
         obserwacjami — czyli krzaki i cienie. Wskazanie operatora przechodzi
@@ -1297,7 +1297,7 @@ class SuasMission(SuasFlightController):
 
         Bez tego log mowi tylko "wykryty" i nie da sie z niego odczytac, czy
         detektor siega 60 czy 110 m, a od tej liczby zalezy, ile punktow skanu
-        potrzebuje pole (docs/misja.md sekcja 5).
+        potrzebuje pole (docs/suas/misja.md sekcja 5).
         """
         if self.last_det_time <= 0 or time.time() - self.last_det_time > self.lost_timeout:
             return ""

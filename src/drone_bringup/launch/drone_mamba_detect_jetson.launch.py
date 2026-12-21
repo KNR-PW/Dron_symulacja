@@ -1,7 +1,7 @@
 """
 Launch: drone_handler + kamera OAK-D + detekcja YOLO (SUAS, Jetson).
 
-Laczy T1 i T2 z docs/plan_testow_suas.md w jednym terminalu:
+Laczy T1 i T2 z docs/suas/plan_testow_suas.md w jednym terminalu:
   - drone_handler          (MAVLink do Orange Cube, telemetria, gimbal_pitch)
   - suas_detect_jetson     (kamera OAK-D + YOLO -> /tent_detections)
 

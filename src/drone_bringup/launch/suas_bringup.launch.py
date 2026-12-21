@@ -1,7 +1,7 @@
 """
 Launch: caly stack SUAS OPROCZ misji (Jetson, real).
 
-Jeden terminal zamiast czterech z docs/plan_testow_suas.md:
+Jeden terminal zamiast czterech z docs/suas/plan_testow_suas.md:
   - drone_handler        (MAVLink do Orange Cube: telemetria, gimbal_pitch, serwa)
   - suas_detect_jetson   (kamera OAK-D + YOLO + web_video_server + marker_web)
   - suas_geolocator      (rzutuje /*_detections na ziemie -> config/targets.json)

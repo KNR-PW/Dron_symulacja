@@ -1,6 +1,6 @@
 # Parametry misji SUAS — wezel suas_mission.
 #
-# Pelny opis dzialania i uzasadnienie kazdej liczby: docs/misja.md.
+# Pelny opis dzialania i uzasadnienie kazdej liczby: docs/suas/misja.md.
 #
 # Uzycie (musi isc przez `ros2 run`, NIE z launcha — wait_confirm czyta
 # klawiature i potrzebuje stdin podpietego do terminala):
@@ -248,7 +248,7 @@
     #
     # Szanse sa ograniczone fizyka, nie kodem: na 50 m czlowiek STOJACY ma
     # 8 px, czyli ponizej progu YOLO. Realnie liczy sie tylko lezacy
-    # (30x22 px na 50 m) — patrz docs/misja.md sekcja 5.
+    # (30x22 px na 50 m) — patrz docs/suas/misja.md sekcja 5.
     search_person_after_tent: true
     person_scan_timeout: 300.0
 

@@ -9,7 +9,7 @@ Gimbal liczony geometrycznie (dokladnie jak w suas_gimbal_controller):
   korekta = ey * (vfov/2) * damping, aplikowana RAZ na swieza detekcje,
   z martwa strefa (gimbal_deadzone) zeby nie drgal przy namiocie w srodku.
 
-Konwencja katow (real, MNT1_PITCH_MIN/MAX = -90/45 wg docs/gimbal setup.md):
+Konwencja katow (real, MNT1_PITCH_MIN/MAX = -90/45 wg docs/kamera_gimbal/gimbal_setup.md):
       0 deg = poziomo (w przod)
     -45 deg = pod katem w dol/przod  (pozycja SEARCH)
     -90 deg = prosto w dol           (HOVER)

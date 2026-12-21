@@ -139,7 +139,7 @@ def generate_launch_description():
     # ─── Podglad w przegladarce ──────────────────────────
     # http://<ip-jetsona>:8080/  — lista topicow z obrazem.
     # Nie obciaza Jetsona, dopoki nikt nie patrzy (detektor publikuje podglad
-    # tylko przy aktywnej subskrypcji). Szczegoly: docs/podglad_web_kamera.md
+    # tylko przy aktywnej subskrypcji). Szczegoly: docs/kamera_gimbal/podglad_web_kamera.md
     web_video_server = Node(
         package="web_video_server",
         executable="web_video_server",

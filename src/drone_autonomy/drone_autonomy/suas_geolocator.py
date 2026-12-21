@@ -11,7 +11,7 @@ Prawdziwy namiot widziany z wielu pozycji drona daje 100+ trafien zbieznych
 w jednym miejscu; false positive daje kilka rozrzuconych. To mocniejszy filtr
 niz cokolwiek liczonego na pojedynczej klatce.
 
-Zalozenia (patrz docs/suas_geolocator.md):
+Zalozenia (patrz docs/suas/suas_geolocator.md):
   * gimbal ma JEDNA OS (pitch) i NIE jest stabilizowany - MNT1_TYPE=0 oraz
     SERVO7_FUNCTION=0 w SITL_param/gazebo_iris.parm, a drone_handler steruje
     surowym DO_SET_SERVO. Kamera pochyla sie razem z rama, wiec rzutowanie

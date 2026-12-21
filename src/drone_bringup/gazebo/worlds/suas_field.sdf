@@ -218,7 +218,7 @@
       Prawde liczy sie wiec od SPAWNU DRONA, ktory jest jednoczesnie home.
       GPS spawnu odczytaj PRZED startem z topicu /knr_hardware/telemetry
       (pola global_lat, global_lon) i podaj go skryptowi check_targets.py
-      w opcji "home". Dokladne komendy: docs/misja_real.md.
+      w opcji "home". Dokladne komendy: docs/suas/misja_real.md.
       (W komentarzu XML nie wolno uzyc podwojnego myslnika, stad opis slowny
       zamiast gotowych komend z flagami.)
 
@@ -241,12 +241,12 @@
         od WP2 (10, 125):   63 m ->  30 px  WYKRYWALNY
         od WP3 (10, 250):   93 m ->  20 px  marginalny
 
-      Prog 30 px to "pewne wykrycie" z docs/misja.md sekcja 5 - tyle ma namiot
+      Prog 30 px to "pewne wykrycie" z docs/suas/misja.md sekcja 5 - tyle ma namiot
       z 80 m w nadirze, czyli z pulapu, na ktorym pracuje geolokator.
 
       Oczekiwany wynik przy DWOCH punktach: skan konczy sie niczym i dron
       wraca z ladunkiem. To NIE jest blad misji, tylko potwierdzenie rachunku
-      z docs/misja.md sekcja 5: z dwoch punktow widac do Y ok. 190, a pole ma
+      z docs/suas/misja.md sekcja 5: z dwoch punktow widac do Y ok. 190, a pole ma
       250 m. Jesli mimo to namiot zostanie znaleziony, znaczy to, ze realny
       zasieg detektora jest wiekszy niz przyjete 30 px - i wtedy prog w
       dokumentacji trzeba poprawic w dol.
@@ -258,7 +258,7 @@
 
       czlowiek od WP2: 25 m -> 28 px (poza lezaca, dlugosc 1.9 m).
       W tym tescie jest tylko scenografia: bez geolokatora klasa CZLOWIEK
-      nie ma adresu, a misja jej wtedy NIE szuka (docs/misja.md sekcja 1).
+      nie ma adresu, a misja jej wtedy NIE szuka (docs/suas/misja.md sekcja 1).
 
       Odleglosci: namiot <-> person_target 83 m | namiot <-> person_lying 107 m
       Wszystkie pary powyzej 10 m, czyli powyzej promienia klastrowania
@@ -279,7 +279,7 @@
       czy wystarcza mu sama dlugosc. Na 50 m to porownanie 9 px do 22 px
       szerokosci przy identycznej dlugosci ~30 px.
 
-      Prog "sensowne minimum ~20 px" z docs/oak_kadr_detekcji.md przekracza na
+      Prog "sensowne minimum ~20 px" z docs/kamera_gimbal/oak_kadr_detekcji.md przekracza na
       50 m tylko person_lying.
 
       WYNIK 2026-09-02 (sim, MODEL5, 50 m): person_target (31x9 px) WYKRYWANY,
@@ -289,7 +289,7 @@
       "czlowiek" jest person_target; Randy zostaje jako twardy negatyw.
       O prawdziwych ludziach sim nic nie mowi - to sprawdza dopiero real. Jesli detekcja potwierdzi ktorakolwiek z tych poz,
       automatyczna sciezka dla czlowieka przestaje byc martwa - a to zmienia
-      wnioski ze scenariusza 2 w docs/misja_scenariusze.md, gdzie wychodzi, ze
+      wnioski ze scenariusza 2 w docs/suas/misja_scenariusze.md, gdzie wychodzi, ze
       bez lacza wracamy z jednym ladunkiem.
 
       Kolejnosc testow: najpierw 30 m (jesli tam nie lapie, model nie zna tej

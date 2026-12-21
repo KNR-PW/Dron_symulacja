@@ -13,7 +13,7 @@ PRZEBIEG
                    spacja operatora -> centrowanie -> zrzut.
     4. RTL
 
-REGULY (patrz docs/misja_scenariusze.md)
+REGULY (patrz docs/suas/misja_scenariusze.md)
     * Pula kandydatow obu klas, ZAWSZE od najlepszego (score geolokatora).
     * Pytamy o SPACJE tylko, gdy operator patrzy (/operator_online z GUI).
       Spacja = "zrzucamy tutaj" (widoczny -> centrowanie; nie -> na wspolrzedne).
@@ -269,7 +269,7 @@ class SuasFullMission(SuasFlightController):
         drone_handler ma dalej wlaczony velocity control i nikt nie wysyla mu
         wektorow. Z obsluga — wraca do domu.
 
-        To NIE zwalnia z uruchamiania misji pod tmux (patrz docs/misja_real.md):
+        To NIE zwalnia z uruchamiania misji pod tmux (patrz docs/suas/misja_real.md):
         tmux sprawia, ze SIGHUP w ogole nie dolatuje i misja leci dalej sama.
         Ta obsluga jest siatka na wypadek, gdyby jednak dolecial.
         """
